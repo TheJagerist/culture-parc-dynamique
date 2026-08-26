@@ -1,0 +1,37 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('films/', views.FilmListView.as_view(), name='film-list'),
+    path('films/<int:pk>/', views.FilmDetailView.as_view(), name='film-detail'),
+    path('evenements/', views.EvenementListView.as_view(), name='evenement-list'),
+    path('me/', views.MonProfilView.as_view(), name='mon-profil'),
+    path('commandes/', views.CommandeCreateView.as_view(), name='commande-create'),
+    path('mes-commandes/', views.MesCommandesView.as_view(), name='mes-commandes'),
+    path('scan/encaisser-solde/', views.encaisser_solde_view, name='encaisser-solde'),
+    path('scan/identifier/', views.identifier_ticket_view, name='identifier-ticket'),
+    path('auth/inscription/', views.InscriptionView.as_view(), name='inscription'),
+    path('auth/connexion/', views.connexion_view, name='connexion'),
+    path('auth/deconnexion/', views.deconnexion_view, name='deconnexion'),
+    path('programme-affiche/', views.ProgrammeAfficheView.as_view(), name='programme-affiche'),
+    path('programme-affiche/creer/', views.ProgrammeAfficheCreateView.as_view(), name='programme-affiche-create'),
+    path('seances/<int:pk>/modifier/', views.SeanceUpdateDeleteView.as_view(), name='seance-update-delete'),
+    path('scan/entree/', views.scanner_entree_view, name='scanner-entree'),
+    path('auth/admin-connexion/', views.admin_connexion_view, name='admin-connexion'),
+    path('commandes/<int:commande_id>/confirmer-paiement/', views.confirmer_paiement_view, name='confirmer-paiement'),
+    path('films/creer/', views.FilmCreateView.as_view(), name='film-create'),
+    path('films/<int:pk>/modifier/', views.FilmUpdateDeleteView.as_view(), name='film-update-delete'),
+    path('seances/creer/', views.SeanceCreateView.as_view(), name='seance-create'),
+
+    path('evenements/creer/', views.EvenementCreateView.as_view(), name='evenement-create'),
+    path('evenements/<int:pk>/modifier/', views.EvenementUpdateDeleteView.as_view(), name='evenement-update-delete'),
+    path('tarifs-event/creer/', views.TarifEventCreateView.as_view(), name='tarif-event-create'),
+    path('tarifs-event/<int:pk>/modifier/', views.TarifEventUpdateDeleteView.as_view(), name='tarif-event-update-delete'),
+    path('stats/films/', views.stats_films_view, name='stats-films'),
+    path('stock/places/', views.stock_places_view, name='stock-places'),
+    path('stock/seance/<int:pk>/ajuster/', views.ajuster_places_seance_view, name='ajuster-places-seance'),
+    path('stock/tarif-event/<int:pk>/ajuster/', views.ajuster_places_tarif_view, name='ajuster-places-tarif'),
+    path('tarifs-film/', views.TarifFilmListView.as_view(), name='tarif-film-list'),
+    path('scans/historique/', views.historique_scans_view, name='historique-scans'),
+    path('historique-commandes/', views.historique_commandes_view, name='historique-commandes'),
+]
